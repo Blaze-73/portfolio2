@@ -46,6 +46,7 @@ export function ContactSection() {
   const [submitted, setSubmitted] = useState(false)
   const [sending, setSending] = useState(false)
   const [sendError, setSendError] = useState(false)
+  const [sendErrorDetail, setSendErrorDetail] = useState<string | null>(null)
   const reducedMotion = useReducedMotion()
 
   const handleChange = (field: keyof FormState, value: string) => {
@@ -65,6 +66,7 @@ export function ContactSection() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setSendError(false)
+    setSendErrorDetail(null)
     const validation = validate(form)
     if (Object.keys(validation).length > 0) {
       setErrors(validation)
@@ -76,6 +78,12 @@ export function ContactSection() {
     const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
 
     if (!serviceId || !templateId || !publicKey) {
+      const missing: string[] = []
+      if (!serviceId) missing.push('VITE_EMAILJS_SERVICE_ID')
+      if (!templateId) missing.push('VITE_EMAILJS_TEMPLATE_ID')
+      if (!publicKey) missing.push('VITE_EMAILJS_PUBLIC_KEY')
+      console.error('[contact] missing env vars:', missing.join(', '))
+      setSendErrorDetail(`not configured (missing ${missing.join(', ')})`)
       setSendError(true)
       return
     }
@@ -94,7 +102,13 @@ export function ContactSection() {
         publicKey,
       )
       setSubmitted(true)
-    } catch {
+    } catch (err) {
+      const status = (err as { status?: number }).status
+      const text = (err as { text?: string }).text
+      console.error('[contact] EmailJS failed', status, text, err)
+      setSendErrorDetail(
+        status || text ? [status, text].filter(Boolean).join(': ') : 'network error',
+      )
       setSendError(true)
     } finally {
       setSending(false)
@@ -273,7 +287,15 @@ export function ContactSection() {
 
               {sendError && (
                 <p role="alert" className="text-center text-xs text-red-500">
-                  Failed to send. Check your EmailJS config or try again later.
+                  Failed to send{sendErrorDetail ? ` (${sendErrorDetail})` : ''}. You
+                  can also email me directly at{' '}
+                  <a
+                    href="mailto:kachkachmouataz@gmail.com"
+                    className="underline hover:text-red-600"
+                  >
+                    kachkachmouataz@gmail.com
+                  </a>
+                  .
                 </p>
               )}
               <Button type="submit" className="w-full" disabled={sending}>
