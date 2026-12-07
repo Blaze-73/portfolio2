@@ -33,6 +33,8 @@ interface MagicBentoProps {
   onProjectClick?: (project: Project) => void
 }
 
+const DEFAULT_GLOW = '132, 0, 255'
+
 function createParticle(x: number, y: number, color: string) {
   const el = document.createElement('div')
   el.className = 'mb-particle'
@@ -42,7 +44,7 @@ function createParticle(x: number, y: number, color: string) {
     height: 4px;
     border-radius: 50%;
     background: rgba(${color}, 1);
-    box-shadow: 0 0 6px rgba(${color}, 0.6);
+    box-shadow: 0 0 8px rgba(${color}, 0.7), 0 0 12px rgba(${color}, 0.3);
     pointer-events: none;
     z-index: 10;
     left: ${x}px;
@@ -72,7 +74,7 @@ function ParticleCard({
   className = '',
   disableAnimations = false,
   particleCount = 12,
-  glowColor = '132, 0, 255',
+  glowColor = DEFAULT_GLOW,
   enableTilt = true,
   enableMagnetism = false,
   onClick,
@@ -251,7 +253,7 @@ function GlobalSpotlight({
   disableAnimations = false,
   enabled = true,
   spotlightRadius = 300,
-  glowColor = '132, 0, 255',
+  glowColor = DEFAULT_GLOW,
 }: {
   gridRef: React.RefObject<HTMLDivElement | null>
   disableAnimations?: boolean
@@ -403,7 +405,7 @@ export function MagicBento({
   enableMagnetism = true,
   spotlightRadius = 300,
   particleCount = 12,
-  glowColor = '132, 0, 255',
+  glowColor = DEFAULT_GLOW,
   onProjectClick,
 }: MagicBentoProps) {
   const gridRef = useRef<HTMLDivElement>(null)
@@ -470,7 +472,7 @@ export function MagicBento({
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group/gh mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent)] transition-all hover:brightness-110"
+                    className="group/gh mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent)] transition-all hover:brightness-125 hover:drop-shadow-[0_0_8px_rgba(170,59,255,0.5)]"
                     onClick={(e) => e.stopPropagation()}
                     aria-label={`Open ${project.title} source code on GitHub`}
                   >

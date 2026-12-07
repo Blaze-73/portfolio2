@@ -16,10 +16,10 @@ const baseStyles =
 
 const variants = {
   primary:
-    'bg-[var(--accent)] text-white hover:opacity-90 shadow-sm hover:shadow-md active:scale-[0.98]',
+    'bg-[var(--accent)] text-white hover:opacity-95 shadow-[0_0_15px_rgba(170,59,255,0.3)] hover:shadow-[0_0_25px_rgba(170,59,255,0.5)] active:scale-[0.97] hover:-translate-y-0.5',
   secondary:
-    'border border-[var(--border)] text-[var(--text-h)] hover:border-[var(--accent)] hover:text-[var(--accent)]',
-  ghost: 'text-[var(--text)] hover:text-[var(--text-h)]',
+    'border border-[var(--border)] text-[var(--text-h)] hover:border-[var(--accent)] hover:text-[var(--accent)] hover:shadow-[0_0_15px_rgba(170,59,255,0.2)]',
+  ghost: 'text-[var(--text)] hover:text-[var(--accent)] hover:shadow-[0_0_10px_rgba(170,59,255,0.15)]',
 }
 
 export function Button({ children, variant = 'primary', href, type, className, disabled, onClick }: ButtonProps) {

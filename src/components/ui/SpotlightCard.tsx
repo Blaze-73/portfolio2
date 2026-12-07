@@ -96,9 +96,9 @@ export function SpotlightCard({ children, className }: SpotlightCardProps) {
             ? {}
             : {
                 background: hover
-                  ? `radial-gradient(300px circle at ${spotlight.x}% ${spotlight.y}%, var(--accent-border), transparent 70%)`
+                  ? `radial-gradient(300px circle at ${spotlight.x}% ${spotlight.y}%, rgba(170, 59, 255, 0.35), rgba(128, 30, 220, 0.15) 30%, rgba(170, 59, 255, 0.06) 60%, transparent 75%)`
                   : 'transparent',
-                opacity: hover ? 0.8 : 0,
+                opacity: hover ? 0.85 : 0,
               }
         }
         transition={{ duration: 0.3, ease: 'easeOut' }}
@@ -114,7 +114,7 @@ export function SpotlightCard({ children, className }: SpotlightCardProps) {
             : {
                 rotateX: tilt.x,
                 rotateY: tilt.y,
-                scale: hover ? 1.02 : 1,
+                scale: hover ? 1.03 : 1,
               }
         }
         transition={{ type: 'spring', stiffness: 250, damping: 25 }}

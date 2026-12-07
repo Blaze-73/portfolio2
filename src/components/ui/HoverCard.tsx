@@ -35,7 +35,7 @@ export function HoverCard({ children, className }: HoverCardProps) {
   const glowBg = useTransform([glowX, glowY], ([x, y]: number[]) => {
     const cx = Math.round(x * 100)
     const cy = Math.round(y * 100)
-    return `radial-gradient(circle at ${cx}% ${cy}%, var(--accent-border), transparent 65%)`
+    return `radial-gradient(circle at ${cx}% ${cy}%, rgba(170, 59, 255, 0.25), rgba(170, 59, 255, 0.08) 40%, transparent 70%)`
   })
 
   useEffect(() => {
@@ -95,11 +95,11 @@ export function HoverCard({ children, className }: HoverCardProps) {
         transformPerspective: 800,
         transformStyle: 'preserve-3d',
       }}
-      animate={{ scale: hover ? 1.02 : 1 }}
+      animate={{ scale: hover ? 1.04 : 1 }}
       transition={{ type: 'spring', stiffness: 300, damping: 20 }}
       className={cn(
         'relative overflow-hidden rounded-2xl shadow-sm transition-shadow duration-300',
-        hover ? 'shadow-xl' : 'shadow-sm',
+        hover ? 'shadow-[0_0_40px_rgba(170,59,255,0.3)]' : 'shadow-sm',
         className,
       )}
     >
@@ -107,10 +107,10 @@ export function HoverCard({ children, className }: HoverCardProps) {
         className="absolute -inset-2 rounded-2xl pointer-events-none"
         style={{
           background:
-            'conic-gradient(from 0deg, var(--accent-border), transparent 25%, var(--accent) 50%, transparent 75%, var(--accent-border))',
+            'conic-gradient(from 0deg, rgba(170, 59, 255, 0.4), rgba(128, 30, 220, 0.3) 25%, rgba(170, 59, 255, 0.5) 50%, rgba(128, 30, 220, 0.3) 75%, rgba(170, 59, 255, 0.4))',
           opacity: hover ? 1 : 0,
           transition: 'opacity 0.5s ease',
-          animation: hover ? 'hc-spin 4s linear infinite' : 'none',
+          animation: hover ? 'hc-spin 3s linear infinite' : 'none',
         }}
       />
 

@@ -62,7 +62,7 @@ export function LandingSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="rounded-lg p-2 text-[var(--text)] transition-colors duration-300 hover:text-[var(--text-h)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                className="rounded-lg p-2 text-[var(--text)] transition-all duration-300 hover:text-[var(--accent)] hover:shadow-[0_0_12px_rgba(170,59,255,0.3)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               >
                 <Icon />
               </a>
