@@ -3,8 +3,10 @@ import { HelmetProvider } from 'react-helmet-async'
 import { ThemeProvider } from './hooks/useTheme'
 import { SEOHead } from './components/ui/SEOHead'
 import { ScrollPath } from './components/ui/ScrollPath'
+import { ScrollDirectionLine } from './components/ui/ScrollDirectionLine'
 import { Navbar } from './components/ui/Navbar'
 import { LandingSection } from './components/sections/LandingSection'
+import { GlobalPurpleGlow } from './components/ui/GlobalPurpleGlow'
 import { useReducedMotion } from './hooks/useReducedMotion'
 import { useMediaQuery } from './hooks/useMediaQuery'
 
@@ -77,8 +79,10 @@ function App() {
             </Suspense>
           )}
           <div className="relative z-10">
+            <GlobalPurpleGlow />
             <Navbar sectionIds={SECTION_IDS} />
             <ScrollPath sectionIds={SECTION_IDS} />
+            <ScrollDirectionLine />
             <LandingSection />
             <Suspense fallback={<SectionFallback />}>
               <AboutSection />
